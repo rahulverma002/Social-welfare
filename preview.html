@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Surprise ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    overflow:hidden;
+}
+
+.container{
+    text-align:center;
+    color:white;
+    padding:30px;
+}
+
+h1{
+    font-size:3rem;
+    margin-bottom:20px;
+}
+
+p{
+    font-size:1.3rem;
+    margin-bottom:30px;
+}
+
+button{
+    padding:15px 35px;
+    border:none;
+    border-radius:50px;
+    font-size:18px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+#yes{
+    background:white;
+    color:#ff4d6d;
+    font-weight:bold;
+}
+
+#no{
+    background:#ff4d6d;
+    color:white;
+    position:absolute;
+}
+
+.hidden{
+    display:none;
+}
+
+img{
+    width:280px;
+    border-radius:20px;
+    margin-top:20px;
+    box-shadow:0 0 30px rgba(255,255,255,.5);
+}
+
+.heart{
+    position:absolute;
+    color:red;
+    animation:float 5s linear infinite;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-100px);
+        opacity:0;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="container" id="page1">
+    <h1>Hey ❤️</h1>
+    <p>Before you continue, I need 30 seconds of your attention...</p>
+
+    <button id="yes">Continue 💖</button>
+    <button id="no">No 🙈</button>
+</div>
+
+<div class="container hidden" id="page2">
+    <h1 id="typing"></h1>
+</div>
+
+<div class="container hidden" id="page3">
+    <h1>And that person is... ❤️</h1>
+
+    <!-- Yaha apni image lagana -->
+    <img src="your-image.jpg" alt="Image">
+
+    <p style="margin-top:20px;">
+        The one who makes ordinary days feel special ✨
+    </p>
+
+    <button onclick="finalPage()">One Last Thing ❤️</button>
+</div>
+
+<div class="container hidden" id="page4">
+    <h1>Will You Be My Favorite Person? ❤️</h1>
+    <br>
+
+    <button onclick="celebrate()">
+        Absolutely Yes 💖
+    </button>
+</div>
+
+<script>
+
+const noBtn = document.getElementById("no");
+let size = 1;
+
+function moveNoButton(){
+
+    let x = Math.random() * (window.innerWidth - 150);
+    let y = Math.random() * (window.innerHeight - 80);
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+
+    size += 0.1;
+    document.getElementById("yes").style.transform =
+        `scale(${size})`;
+
+    const texts = [
+        "Are you sure? 🥺",
+        "Think again 😭",
+        "Really? 😔",
+        "Last chance 😏",
+        "Click Yes ❤️"
+    ];
+
+    noBtn.innerText =
+        texts[Math.floor(Math.random()*texts.length)];
+}
+
+noBtn.addEventListener("mouseover", moveNoButton);
+noBtn.addEventListener("click", moveNoButton);
+
+document.getElementById("yes").onclick = () => {
+
+    document.getElementById("page1").classList.add("hidden");
+    document.getElementById("page2").classList.remove("hidden");
+
+    const text =
+    "I found someone amazing... Someone kind, beautiful and impossible to forget ❤️";
+
+    let i = 0;
+
+    const type = setInterval(() => {
+
+        document.getElementById("typing").innerHTML += text[i];
+        i++;
+
+        if(i >= text.length){
+            clearInterval(type);
+
+            setTimeout(()=>{
+                document.getElementById("page2").classList.add("hidden");
+                document.getElementById("page3").classList.remove("hidden");
+            },2000);
+        }
+
+    },50);
+};
+
+function finalPage(){
+    document.getElementById("page3").classList.add("hidden");
+    document.getElementById("page4").classList.remove("hidden");
+}
+
+function celebrate(){
+
+    for(let i=0;i<100;i++){
+
+        let heart = document.createElement("div");
+
+        heart.classList.add("heart");
+        heart.innerHTML="❤️";
+
+        heart.style.left=Math.random()*100+"vw";
+        heart.style.fontSize=(20+Math.random()*40)+"px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(()=>{
+            heart.remove();
+        },5000);
+    }
+
+    document.getElementById("page4").innerHTML=`
+        <h1>You Just Made My Day ❤️</h1>
+        <br>
+        <h2>Thank You For Saying Yes ✨</h2>
+    `;
+}
+
+</script>
+
+</body>
+</html>
